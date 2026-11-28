@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:18 # It is image ( CLASS which contains postgres bluePrint
+    container_name: bookkaro_db # It is Object/Instance of image.
+    environment:
+      POSTGRES_USER : bookkaro # Name of user used to log in postgres
+      POSTGRES_DB: bookkaro # It defines the Database name in postgres
+      POSTGRES_PASSWORD: bookkaro # It defines the password for entering postgres
+    ports:
+      - "5432:5432" # it contains 2 ports(ExternalPort: on which we connect: Internal Port: Used by postgres inside container)
+    volumes:
+      - pgdata:/var/lib/postgresql # Data of postgres is saved inside this part , it is not deleted or cleared on removing or destroying container
+    healthcheck:
+      test: ["CMD-SHELL","pg_ready -U bookkaro -d bookkaro"]
+      interval: 5s
+      retries: 10
+      timeout: 3s
+
+volumes:
+  pgdata:
